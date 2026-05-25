@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Khanyi_AI Career Analyzer</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/style.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="hero">
+        <nav class="topbar" aria-label="Primary">
+          <a class="brand" href="#top" aria-label="Khanyi_AI Career Analyzer home">
+            <span class="brand-mark">K</span>
+            <span>Khanyi_AI Career Analyzer</span>
+          </a>
+          <span class="status-pill">Recruiter-ready AI analysis</span>
+        </nav>
+
+        <section class="hero-grid" id="top">
+          <div class="hero-copy">
+            <span class="eyebrow">CV • Cover Letter • ATS • Job Match</span>
+            <h1>Polish your application before recruiters see it.</h1>
+            <p>
+              Upload your CV and cover letter, paste a job description, and get a structured
+              recruiter-style report with scores, missing skills, keyword gaps, and rewritten content.
+            </p>
+            <div class="hero-actions">
+              <a href="#analyzer" class="primary-link">Start analysis</a>
+              <a href="#results" class="secondary-link">View dashboard</a>
+            </div>
+          </div>
+
+          <div class="assistant-stage" aria-label="AI career assistant illustration">
+            <div class="assistant-halo"></div>
+            <div class="robot-card">
+              <div class="robot-head">
+                <span class="bow"></span>
+                <span class="antenna"></span>
+                <div class="robot-face">
+                  <span class="eye"></span>
+                  <span class="eye"></span>
+                  <span class="smile"></span>
+                </div>
+              </div>
+              <div class="robot-body">
+                <span class="heart-chip"></span>
+                <span class="signal-line"></span>
+                <span class="signal-line short"></span>
+              </div>
+            </div>
+            <div class="floating-badge badge-top">ATS</div>
+            <div class="floating-badge badge-bottom">100</div>
+          </div>
+        </section>
+      </header>
+
+      <main>
+        <section class="panel analyzer-panel" id="analyzer">
+          <div class="section-heading">
+            <span class="eyebrow">Application Analyzer</span>
+            <h2>Upload your documents</h2>
+          </div>
+
+          <form id="analyzeForm" class="analyze-form" novalidate>
+            <div class="upload-grid">
+              <label class="upload-box" for="cvFile">
+                <input id="cvFile" name="cv" type="file" accept=".pdf,.docx,.txt" />
+                <span class="upload-icon">CV</span>
+                <span class="upload-title">Upload CV or resume</span>
+                <span class="upload-meta" id="cvMeta">PDF, DOCX, or TXT • Max 5MB</span>
+              </label>
+
+              <label class="upload-box" for="coverLetterFile">
+                <input
+                  id="coverLetterFile"
+                  name="coverLetter"
+                  type="file"
+                  accept=".pdf,.docx,.txt"
+                />
+                <span class="upload-icon">CL</span>
+                <span class="upload-title">Upload cover letter</span>
+                <span class="upload-meta" id="coverMeta">PDF, DOCX, or TXT • Max 5MB</span>
+              </label>
+            </div>
+
+            <label class="job-description-label" for="jobDescription">
+              <span>Paste job description</span>
+              <textarea
+                id="jobDescription"
+                name="jobDescription"
+                rows="10"
+                placeholder="Paste the full job advert here, including responsibilities, requirements, qualifications, and preferred skills."
+              ></textarea>
+            </label>
+
+            <div class="form-footer">
+              <p id="formMessage" class="form-message" role="alert"></p>
+              <button type="submit" class="analyze-button">
+                <span>Analyze application</span>
+                <span class="button-spark"></span>
+              </button>
+            </div>
+          </form>
+        </section>
+
+        <section class="loading-panel hidden" id="loadingPanel" aria-live="polite">
+          <div class="loader">
+            <span></span>
+            <span></span>
+            <span></span>
+          </div>
+          <h2>Khanyi_AI is reviewing your application</h2>
+          <p>Comparing your documents to the role, checking keywords, ATS readiness, and recruiter fit.</p>
+        </section>
+
+        <section class="results-section hidden" id="results">
+          <div class="results-header">
+            <div>
+              <span class="eyebrow">Dashboard Results</span>
+              <h2>Your recruiter report</h2>
+            </div>
+            <div class="download-actions">
+              <button id="downloadCoverLetter" class="ghost-button" type="button">
+                Download cover letter
+              </button>
+              <button id="downloadReport" class="ghost-button" type="button">Download report</button>
+            </div>
+          </div>
+
+          <div class="score-hero panel">
+            <div class="score-ring" id="finalScoreRing">
+              <span id="finalScore">0</span>
+              <small>/100</small>
+            </div>
+            <div>
+              <h3>Final application score</h3>
+              <p id="executiveSummary"></p>
+            </div>
+          </div>
+
+          <div class="score-grid" id="scoreGrid"></div>
+
+          <div class="dashboard-grid">
+            <article class="result-card">
+              <h3>Missing skills</h3>
+              <ul id="missingSkills"></ul>
+            </article>
+
+            <article class="result-card">
+              <h3>Keyword match</h3>
+              <div class="keyword-columns">
+                <div>
+                  <h4>Matched</h4>
+                  <div id="matchedKeywords" class="tag-list"></div>
+                </div>
+                <div>
+                  <h4>Missing</h4>
+                  <div id="missingKeywords" class="tag-list"></div>
+                </div>
+              </div>
+            </article>
+
+            <article class="result-card">
+              <h3>CV feedback</h3>
+              <ul id="cvFeedback"></ul>
+            </article>
+
+            <article class="result-card">
+              <h3>Cover letter feedback</h3>
+              <ul id="coverLetterFeedback"></ul>
+            </article>
+
+            <article class="result-card">
+              <h3>ATS and grammar</h3>
+              <ul id="atsGrammarFeedback"></ul>
+            </article>
+
+            <article class="result-card">
+              <h3>Improvement plan</h3>
+              <ul id="improvementSuggestions"></ul>
+            </article>
+          </div>
+
+          <div class="wide-grid">
+            <article class="result-card">
+              <h3>Improved CV summary</h3>
+              <p id="improvedCvSummary"></p>
+            </article>
+
+            <article class="result-card">
+              <h3>Improved cover letter</h3>
+              <pre id="improvedCoverLetter"></pre>
+            </article>
+
+            <article class="result-card">
+              <h3>Recruiter feedback</h3>
+              <p id="recruiterFeedback"></p>
+            </article>
+
+            <article class="result-card">
+              <h3>Action plan</h3>
+              <ol id="actionPlan"></ol>
+            </article>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <script src="/script.js"></script>
+  </body>
+</html>

@@ -1,0 +1,29 @@
+{
+  "name": "khanyi-ai-career-analyzer",
+  "version": "1.0.0",
+  "description": "Khanyi_AI Career Analyzer: an AI CV and cover letter analyzer web app.",
+  "main": "server.js",
+  "type": "module",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js"
+  },
+  "keywords": [
+    "cv",
+    "resume",
+    "cover-letter",
+    "ats",
+    "openai",
+    "career"
+  ],
+  "author": "",
+  "license": "MIT",
+  "dependencies": {
+    "dotenv": "^16.4.7",
+    "express": "^4.21.2",
+    "mammoth": "^1.8.0",
+    "multer": "^2.0.2",
+    "openai": "latest",
+    "pdf-parse": "^1.1.1"
+  }
+}
